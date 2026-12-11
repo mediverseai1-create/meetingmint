@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: #032a1e;
+  --color-pine: #074734;
+  --color-lime: #d8f56b;
+  --color-teal: #14b88a;
+  --color-sea: #0b6b4f;
+  --color-mint: #c9f5e4;
+  --color-ink: #0a0a0a;
+  --color-night: #101113;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fragment), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+body { @apply bg-white font-sans text-ink antialiased; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1184px] px-5 sm:px-6; }
+  .green { background-image: linear-gradient(135deg, #032a1e 0%, #074734 100%); @apply text-white; }
+  .h1 { @apply text-[clamp(2.5rem,7vw,4.48rem)] font-semibold leading-[1.05] tracking-[-0.035em]; }
+  .h2 { @apply text-[clamp(2rem,4.6vw,2.95rem)] font-semibold leading-[1.1] tracking-[-0.03em]; }
+  .eyebrow { @apply font-mono text-xs uppercase tracking-[0.12em]; }
+  .btn { @apply inline-flex h-14 items-center justify-center gap-2 rounded-lg px-7 font-ui text-base font-semibold transition; }
+  .btn-sm { @apply h-11 px-5 text-sm; }
+  .btn-lime { @apply bg-lime text-forest hover:brightness-95; }
+  .btn-outline { @apply border-2 border-white/80 text-white hover:bg-white/10; }
+  .btn-dark { @apply bg-forest text-white hover:bg-pine; }
+  .btn-ghost { @apply border border-black/15 text-ink hover:bg-black/5; }
+  .field { @apply w-full rounded-lg border border-black/15 bg-white px-3.5 py-2.5 text-sm text-ink outline-none focus:border-sea focus:ring-2 focus:ring-teal/30; }
+  .panel { @apply rounded-2xl border border-black/10 bg-white p-5 shadow-sm; }
 }

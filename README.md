@@ -5,7 +5,7 @@ AI prospecting workspace. Next.js 16 (server mode), Supabase, Gemini.
 ## Local setup
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill it in.
-3. Run `supabase/schema.sql` in the Supabase SQL editor.
+3. Run `supabase/schema.sql` in the Supabase SQL editor. If it was run before and the app reports "permission denied", run `supabase/fix-grants.sql`.
 4. In Supabase Auth, set Site URL and add `<site>/auth/callback` to redirect URLs.
 5. `npm run dev`
 

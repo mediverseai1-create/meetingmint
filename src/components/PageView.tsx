@@ -36,6 +36,15 @@ export function PageView({ page }: { page: Page }) {
           </section>
         );
       })}
+      {page.table && (
+        <section className="py-20"><div className="wrap max-w-[920px]">
+          <h2 className="h2 mb-8">{page.table.title}</h2>
+          <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-left">
+            <thead><tr className="border-b-2 border-forest">{page.table.head.map((h) => <th key={h} className="py-3 pr-4">{h}</th>)}</tr></thead>
+            <tbody>{page.table.rows.map((r) => <tr key={r[0]} className="border-b border-black/10">{r.map((c, i) => <td key={i} className={`py-3 pr-4 ${i ? "text-black/65" : "font-medium"}`}>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+        </div></section>
+      )}
       {page.faqs.length > 0 && <Faq title="Common questions" items={page.faqs} />}
       <Cta title={page.cta[0]} text={page.cta[1]} />
     </>

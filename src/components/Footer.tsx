@@ -4,7 +4,7 @@ import { footer } from "@/content/nav";
 
 export function Footer() {
   return (
-    <footer className="green border-t border-white/10 pb-10 pt-16 font-ui">
+    <footer className="green border-t border-white/10 pb-28 pt-16 font-ui">
       <div className="wrap">
         <Logo />
         <p className="mt-3 text-sm text-white/70">From the right list to a booked meeting.</p>

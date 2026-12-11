@@ -4,7 +4,7 @@ import { requireWorkspace } from "@/lib/session";
 import { logout } from "../(auth)/actions";
 
 export const metadata = { title: "Workspace" };
-const links = [["/app", "My Day"], ["/app/assistant", "AI Assistant"], ["/app/people", "People"], ["/app/calls", "Call Queue"], ["/app/tasks", "Tasks"], ["/app/profile", "Customer Profile"], ["/app/billing", "Billing"], ["/app/settings", "Settings"]];
+const links = [["/app", "My Day"], ["/app/assistant", "AI Assistant"], ["/app/people", "People"], ["/app/calls", "Call Queue"], ["/app/tasks", "Tasks"], ["/app/profile", "Customer Profile"], ["/app/team", "Team"], ["/app/billing", "Billing"], ["/app/settings", "Settings"]];
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, workspace } = await requireWorkspace();

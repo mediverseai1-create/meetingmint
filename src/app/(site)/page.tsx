@@ -16,7 +16,7 @@ const steps = [
 
 const audiences: [string, string][] = [
   ["For founders and first sales hires", "You are the whole sales team. Get from a blank page to a working list, a clear pitch and a daily follow-up habit without hiring an operations person first."],
-  ["For growing sales teams", "Give every rep the same starting point: one clear profile and pitch to draft from. Shared team workspaces are in development."],
+  ["For growing sales teams", "Give every rep the same starting point: one shared profile, contact list and credit pool to work from."],
   ["For enterprise sales teams", "Work named accounts with several contacts each, keep research in one record, and see which accounts are moving. Talk to us about volume and rollout."],
 ];
 
@@ -29,7 +29,7 @@ const faqs: [string, string][] = [
   ["Can I make calls from MeetingMint?", "The call queue shows your script and notes and hands the number to your phone or softphone. It does not place calls itself."],
   ["Can I edit the emails and scripts?", "Always. Drafts are a starting point you can rewrite, regenerate or discard."],
   ["Why not just use a contact database and a chat assistant?", "You can, but you will be copying context between them all day. MeetingMint keeps your profile, contacts, research, drafts and tasks in one record."],
-  ["Is it for individuals or teams?", "Both. It works for individuals today. Shared team workspaces are still being built."],
+  ["Is it for individuals or teams?", "Both. Both. Start alone on the free plan, then invite colleagues on the Team plan."],
 ];
 
 export default function Home() {

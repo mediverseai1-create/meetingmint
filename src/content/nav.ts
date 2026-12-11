@@ -37,8 +37,9 @@ export const footer: { title: string; links: NavItem[] }[] = [
   { title: "Free Tools", links: [...tools, { label: "All Free Tools", href: "/tools" }] },
   { title: "Company", links: [
     { label: "About Us", href: "/about" }, { label: "Why MeetingMint", href: "/why-meetingmint" },
-    { label: "Book a Demo", href: "/demo" }, { label: "Careers", href: "/careers" }, { label: "Log in", href: "/login" }] },
+    { label: "Compare", href: "/compare" }, { label: "Book a Demo", href: "/demo" }, { label: "Careers", href: "/careers" }, { label: "Log in", href: "/login" }] },
   { title: "Resources", links: [
-    { label: "Blog", href: "/blog" }, { label: "AI Prompt Library", href: "/resources/prompt-library" },
+    { label: "Blog", href: "/blog" }, { label: "Guides", href: "/guides" }, { label: "Feature Tips", href: "/value-corner" },
+    { label: "Example Scenarios", href: "/customers" }, { label: "Outbound Playbook", href: "/playbook" }, { label: "AI Prompt Library", href: "/resources/prompt-library" },
     { label: "All Resources", href: "/resources" }] },
 ];

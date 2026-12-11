@@ -63,3 +63,27 @@ export async function logCall(id: string, form: FormData) {
   check((await supabase.from("people").update({ stage: next, notes: note }).eq("id", id)).error);
   if (outcome !== "Booked") check((await supabase.from("tasks").insert({ workspace_id: workspace.id, title: `Follow up with ${p.name}`, due: day(2) })).error);
 }
+
+export async function invite(form: FormData) {
+  const { supabase, workspace } = await requireWorkspace();
+  const email = z.email().safeParse(String(form.get("email") ?? "").trim().toLowerCase());
+  if (!email.success) fail("/app/team", "Enter a valid email");
+  if (!["team", "enterprise"].includes(workspace.plan)) fail("/app/team", "Invites need the Team plan");
+  const { error } = await supabase.from("invites").upsert({ workspace_id: workspace.id, email: email.data }, { ignoreDuplicates: true });
+  if (error) fail("/app/team", "Only the workspace owner can invite");
+  revalidatePath("/app/team");
+}
+export async function revokeInvite(email: string) {
+  const { supabase, workspace } = await requireWorkspace();
+  check((await supabase.from("invites").delete().eq("workspace_id", workspace.id).eq("email", email)).error);
+}
+export async function removeMember(userId: string) {
+  const { supabase } = await requireWorkspace();
+  check((await supabase.from("members").delete().eq("user_id", userId)).error);
+}
+export async function acceptInvite(workspaceId: string) {
+  const { supabase } = await requireWorkspace();
+  const { data, error } = await supabase.rpc("accept_invite", { ws: z.uuid().parse(workspaceId) });
+  if (error || !data) fail("/app/team", "Could not join. The team may be out of seats");
+  revalidatePath("/app", "layout");
+}

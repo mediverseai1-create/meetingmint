@@ -4,13 +4,14 @@ export type Page = {
   title: string; eyebrow: string; h1: string; intro: string; mock?: Mock;
   pains?: { title: string; items: Block[] };
   sections: { title: string; text: string; points: string[]; mock?: Exclude<Mock, "app"> }[];
+  table?: { title: string; head: string[]; rows: string[][] };
   faqs: [string, string][]; cta: [string, string];
 };
 
 const std: [string, string][] = [
   ["Do I need a credit card?", "No. The free plan starts with 1,000 credits and no card."],
   ["Does anything send automatically?", "No. You review each draft and send it yourself."],
-  ["Can my team use it?", "Team plans are priced per seat. Shared multi-user workspaces are still being built, so ask us before buying seats."],
+  ["Can my team use it?", "Yes. On the Team plan, invited colleagues share contacts, tasks, drafts and one credit pool."],
 ];
 
 export const pages: Record<string, Page> = {
@@ -72,3 +73,24 @@ Object.assign(pages, {
 });
 
 export const useCaseSlugs = Object.keys(pages).filter((k) => k.startsWith("use-cases/"));
+
+pages["compare"] = {
+  title: "Compare", eyebrow: "Compare", h1: "One workspace, or a stack of tabs?", mock: "app",
+  intro: "Many sellers combine a spreadsheet, a chat assistant, a CRM and a notes app. Here is an honest look at when that is fine and when MeetingMint helps.",
+  sections: [
+    { title: "Where the stack works", text: "If you contact a handful of people a month, the tools you have may be enough.", points: ["No new tool to learn", "Nothing to migrate"] },
+    { title: "Where it breaks down", text: "As the list grows, context gets lost between tools.", points: ["Pitch pasted into every prompt", "Follow-ups held in memory", "Notes separated from drafts"], mock: "research" },
+    { title: "What MeetingMint does not do", text: "Choose a different product if you need these today.", points: ["Parallel dialing", "Supplied emails and phone numbers", "Automatic sending and CRM sync"] },
+  ],
+  table: { title: "Side by side", head: ["Task", "Stitched-together tools", "MeetingMint"], rows: [
+    ["Customer profile", "A document you maintain", "Generated from your pitch, kept with your data"],
+    ["Contacts", "Spreadsheet", "Built-in CRM with stages"],
+    ["Drafting", "Copy context into a chat window", "Profile and notes added automatically"],
+    ["Call blocks", "Several tabs", "One queue with script and outcome buttons"],
+    ["Follow-up", "Calendar or memory", "Dated tasks"],
+  ] },
+  faqs: [["Can I move my data out?", "Yes. Contacts export to CSV."], ["Is there a free plan?", "Yes, with 1,000 credits."]],
+  cta: ["Try both and keep what works.", "The free plan costs nothing to test."],
+};
+
+for (const [key, [title, text, points]] of Object.entries<[string, string, string[]]>({"platform/prospecting":["Who prospecting is for","Anyone who has to create their own conversations.",["Founders finding first customers","Reps with a territory","Consultants and agencies"]],"platform/enrichment":["What good data looks like","A record is useful when you can act on it.",["A real name and current role","At least one way to reach them","A note on why they are listed"]],"platform/research":["Four kinds of draft","Pick what the moment needs.",["Customer profile","Account research brief","Cold email","Call script"]],"platform/crm":["Stages that mean something","Five stages, no setup meeting.",["New: not yet contacted","Contacted: waiting","Replied: in conversation","Booked: meeting set","Closed: finished either way"]],"dialer":["Calling responsibly","You are the caller, so the rules are yours to follow.",["Check local time","Respect do-not-call lists","Identify yourself","Honour opt-outs"]],"integrations":["Moving data in and out","Plain files that every tool understands.",["Export from your CRM, import here","Export from here whenever you like"]],"prospecting-reps":["A sample morning","One way to use the first hour.",["Review My Day","Generate scripts for the call list","Call, then log","Draft emails for non-answers"]],"founders":["When you hire your first rep","Hand over more than a spreadsheet.",["Customer profile","Pitch","Contact history and stages"]]})) pages[key].sections.push({ title, text, points });

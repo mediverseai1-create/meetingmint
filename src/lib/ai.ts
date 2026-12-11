@@ -9,7 +9,7 @@ const instructions: Record<AiTask, string> = {
 
 export async function generate(task: AiTask, context: unknown): Promise<Record<string, unknown>> {
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+  const send = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
     signal: AbortSignal.timeout(45_000),
@@ -19,6 +19,13 @@ export async function generate(task: AiTask, context: unknown): Promise<Record<s
       generationConfig: { responseMimeType: "application/json", temperature: 0.6 },
     }),
   });
+  // Retry briefly on rate limits and overload before giving up.
+  let res = await send();
+  for (const wait of [2000, 6000]) {
+    if (res.status !== 429 && res.status !== 503) break;
+    await new Promise((r) => setTimeout(r, wait));
+    res = await send();
+  }
   if (!res.ok) throw new Error(`AI provider returned ${res.status}`);
   const body = await res.json();
   const out = JSON.parse(body.candidates?.[0]?.content?.parts?.[0]?.text ?? "");

@@ -40,6 +40,6 @@ export async function POST(request: Request) {
   } catch (e) {
     console.error("AI request failed", e);
     await service.rpc("spend_credits", { ws: ws.id, amount: -cost });
-    return err("The AI request failed. Your credits were returned.", 502);
+    return err("The AI service is busy or unavailable. Your credits were returned. Please try again in a minute.", 502);
   }
 }

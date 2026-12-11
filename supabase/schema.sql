@@ -6,7 +6,7 @@ create table public.workspaces (
   website text not null default '',
   pitch text not null default '',
   icp jsonb,
-  plan text not null default 'free' check (plan in ('free','pro','team','enterprise')),
+  plan text not null default 'free' check (plan in ('free','starter','pro','team','enterprise')),
   credits int not null default 1000 check (credits >= 0),
   seats int not null default 1 check (seats between 1 and 500),
   created_at timestamptz not null default now()
@@ -129,8 +129,8 @@ revoke execute on function public.spend_credits(uuid, int) from public, anon, au
 grant execute on function public.spend_credits(uuid, int) to service_role;
 
 -- To activate a paid plan after you have confirmed payment with your provider:
--- Team: set plan = 'team', seats = N, credits = 15000 * N.
--- update public.workspaces set plan = 'pro', credits = 5000 where owner_id = (select id from auth.users where email = 'customer@example.com');
+-- Team: set plan = 'team', seats = 3, credits = 15000. Add credits again each month the customer pays.
+-- update public.workspaces set plan = 'starter', credits = 3000 where owner_id = (select id from auth.users where email = 'customer@example.com');
 
 -- Demo requests: written by the server only (RLS on, no policies).
 create table public.demo_requests (

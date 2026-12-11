@@ -26,3 +26,7 @@ begin
   return true;
 end $$;
 
+
+-- Allow the new plan names.
+alter table public.workspaces drop constraint if exists workspaces_plan_check;
+alter table public.workspaces add constraint workspaces_plan_check check (plan in ('free','starter','pro','team','enterprise'));

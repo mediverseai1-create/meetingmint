@@ -43,19 +43,20 @@ export default async function Pricing() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {[["What uses credits", "AI actions: drafting your customer profile (20), a research brief (10), an email or call script (5)."],
               ["What is free", "The CRM, tasks, call logging, imports and exports. A failed AI request is refunded."],
-              ["What you start with", "Free includes 1,000 credits once. Pro adds 5,000 a month and Team 15,000 per seat."]].map(([t, d]) => (
+              ["What you start with", "Free includes 1,000 credits once. Paid plans add 3,000, 6,000 or 15,000 credits for each month you pay."]].map(([t, d]) => (
               <div key={t} className="rounded-2xl bg-white/10 p-6"><h3 className="text-xl font-semibold">{t}</h3><p className="mt-3 text-white/75">{d}</p></div>
             ))}
           </div>
         </div>
       </section>
       <Faq title="Frequently asked questions" items={[
-        ["What does MeetingMint cost?", "Free is $0. Pro is $41 a month billed annually or $49 monthly. Team is $125 per seat billed annually or $150 monthly, with two seats minimum."],
+        ["What does MeetingMint cost?", "Free is $0. Starter is $47 a month, Pro is $57 and Team is $97 for up to three seats. Enterprise is priced to your team."],
         ["Do I need a card to start?", "No. Create an account and use your free credits."],
         ["How do paid plans activate?", "After you pay through the checkout link, we confirm the payment and switch your workspace to the plan. Returning from checkout alone does not activate it."],
         ["What happens when credits run out?", "AI actions pause until you upgrade or your next cycle. Your data and CRM keep working."],
         ["Can AI-written email hurt my domain?", "Sending high volumes of repetitive mail can. Review drafts, keep volumes modest and use our spam checker."],
         ["Can I cancel?", "Yes. Cancel through your billing provider and your plan runs to the end of the paid period."],
+        ["Is checkout live?", "The links are in Stripe test mode for now, so no real charge is made."],
       ]} />
       <Cta title="Start with the free plan." text="No card, no setup project." />
     </>

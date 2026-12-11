@@ -31,7 +31,7 @@ Audited 11 Dec 2026. Public pages only; the signed-in app was not accessed.
 - Section padding 112px; content width ~1136px
 
 ## Pricing structure
-Free (1,000 one-time credits, up to 10 people) / Pro $49 monthly, $41 annual, 5,000 credits / Team $150, $125 annual, per seat, 2 min, 15,000 credits / Enterprise custom. Monthly-annual toggle, CRM note, credits explainer, FAQ.
+Reference: Free / Pro / Team / Enterprise with a monthly-annual toggle, CRM note, credits explainer and FAQ. MeetingMint uses Free, Starter $47, Pro $57, Team $97 (monthly only) and Enterprise.
 
 ## Product workflows
 ICP from website -> accounts and roles -> contact enrichment -> research signals -> email and call script drafts -> send from own inbox / dial -> CRM, tasks, "My Day", credit usage, agents, chat.

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 // Keyword search over fixed answers. Deliberately not a chatbot.
 const answers = [
-  { q: "What does it cost?", k: "price pricing cost plan pro team free", a: "Free to start. Pro is $49 a month and Team $150 per seat, with lower annual rates.", href: "/pricing" },
+  { q: "What does it cost?", k: "price pricing cost plan pro team free", a: "Free to start. Starter is $47 a month, Pro $57 and Team $97 for up to three seats.", href: "/pricing" },
   { q: "How do credits work?", k: "credit credits usage", a: "AI actions use credits: profile 20, research 10, email or script 5. The CRM is free.", href: "/credits-calculator" },
   { q: "How does MeetingMint work?", k: "how work profile research draft", a: "Describe your buyer, add contacts, generate briefs and drafts, then follow up from one queue.", href: "/platform/prospecting" },
   { q: "Does it dial for me?", k: "call dialer dial phone", a: "No. It gives you a call queue with notes and scripts; you dial with your own phone.", href: "/dialer" },
